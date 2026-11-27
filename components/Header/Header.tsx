@@ -16,7 +16,7 @@ return (    <header className={css.header}>
           </li>
           <li>
                 <Link
-                    href="/notes">Notes</Link>
+                    href="/notes/filter/all">Notes</Link>
           </li>
         </ul>
       </nav>
