@@ -13,19 +13,22 @@ import { fetchNotes } from '@/lib/api';
 import { useState } from 'react';
 import { useQuery, keepPreviousData} from '@tanstack/react-query';
 import { useDebounce } from 'use-debounce';
-import { useParams } from 'next/navigation';
+// import { useParams } from 'next/navigation';
+type NotesClientProps = {
+  tag?: string;
+};
 
 
 
-function NotesClient() {
+function NotesClient({tag}: NotesClientProps) {
    const [page, setPage] = useState(1)
   const [isOpenModal, setIsOpenModal] = useState(false);
   const [search, setSearch] = useState("");
   
     const [debouncedSearch] = useDebounce(search, 1000);
-  const params = useParams<{ slug?: string[] }>();
-  const currentTag = params.slug?.at(-1);
-  const tag = !currentTag || currentTag === 'all' ? undefined : currentTag;
+  // const params = useParams<{ slug?: string[] }>();
+  // const currentTag = params.slug?.at(-1);
+  // const tag = !currentTag || currentTag === 'all' ? undefined : currentTag;
   
   const { data, isSuccess } = useQuery({
     queryKey: ["notes", page, debouncedSearch, tag],

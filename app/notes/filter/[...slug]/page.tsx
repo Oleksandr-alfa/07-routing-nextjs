@@ -8,7 +8,8 @@ type NotesProps = {
 
 async function Notes({params}: NotesProps) {
   
-  const { slug } = await params;const currentTag = slug.at(-1);
+  const { slug } = await params;
+  const currentTag = slug.at(-1);
   const tagFilter = !currentTag || currentTag === 'all' ? undefined : currentTag;
 
  
@@ -19,7 +20,7 @@ async function Notes({params}: NotesProps) {
     queryFn: () => fetchNotes('', 1, tagFilter),
 	});
 
-  return (	<HydrationBoundary state={dehydrate(queryClient)}><NotesClient /></HydrationBoundary>
+  return (	<HydrationBoundary state={dehydrate(queryClient)}><NotesClient tag={tagFilter} /></HydrationBoundary>
    );
 }
 

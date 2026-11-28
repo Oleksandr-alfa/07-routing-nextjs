@@ -4,6 +4,7 @@
 import css from './NotePreview.client.module.css';
 import Modal from '@/components/Modal/Modal'
 
+
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'next/navigation';
 import { useRouter } from 'next/navigation';
@@ -13,25 +14,32 @@ function NotePreviewClient() {
     const { id } = useParams<{ id: string }>();
     const router = useRouter();
 
-  const { data: note, isLoading, error } = useQuery({
+  const { data: note, isLoading} = useQuery({
     queryKey: ["note", id],
     queryFn: () => fetchNoteById(id),
     refetchOnMount: false,
   });
    
-    if (isLoading) return <p>Loading, please wait...</p>;
-  if (error || !note) return <p>Could not fetch note details: {error?.message}</p>;
+   
 
-  const formattedDate = note.updatedAt
-    ? `Updated at: ${note.updatedAt}`
-        : `Created at: ${note.createdAt}`;
+
     
     const closeModal = () => {
         router.back();
-    }
+    };
+
+    if (isLoading) {
+    return (
+      <Modal onClose={closeModal}>
+        <p>Loading, please wait...</p>
+      </Modal>
+    );
+  }
+
+ 
 
     return (
-      
+     
          <Modal onClose={closeModal}><main className={css.main}>
             <div className={css.container}>
                 <div className={css.item}>
@@ -40,7 +48,7 @@ function NotePreviewClient() {
                     </div>
                     <p className={css.tag}>{note?.tag}</p>
                     <p className={css.content}>{note?.content}</p>
-                    <p className={css.date}>{formattedDate}</p>
+                    <p className={css.date}>{`Created at: ${note?.createdAt}`}</p>
                 </div>
             </div>
         </main>
