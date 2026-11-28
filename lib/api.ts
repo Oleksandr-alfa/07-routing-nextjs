@@ -18,12 +18,13 @@ export interface NotesHttpResponse {
 
 
 
-export const fetchNotes = async (  search: string,page: number): Promise<NotesHttpResponse> => {
+export const fetchNotes = async (  search: string,page: number, tag?: string): Promise<NotesHttpResponse> => {
     const { data } = await API.get<NotesHttpResponse>("/",{
         params: {
             search,
             page,
             perPage: 12,
+            tag,
         }
     })
     return data;
