@@ -14,7 +14,7 @@ function NotePreviewClient() {
     const { id } = useParams<{ id: string }>();
     const router = useRouter();
 
-  const { data: note, isLoading} = useQuery({
+  const { data: note, isLoading, isError} = useQuery({
     queryKey: ["note", id],
     queryFn: () => fetchNoteById(id),
     refetchOnMount: false,
@@ -34,7 +34,17 @@ function NotePreviewClient() {
         <p>Loading, please wait...</p>
       </Modal>
     );
-  }
+    };
+
+    if (isError) {
+    return (
+      <Modal onClose={closeModal}>
+        <p className={css.error}>
+        Could not fetch note details.
+        </p>
+      </Modal>
+    );
+    };
 
  
 
